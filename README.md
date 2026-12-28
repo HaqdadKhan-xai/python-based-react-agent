@@ -1,9 +1,13 @@
 # 🧠 Pure Python ReAct Agent
 
-[Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
-[Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black?style=for-the-badge)
-[Streamlit](https://img.shields.io/badge/Streamlit-Web%20UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-[ReAct](https://img.shields.io/badge/Pattern-ReAct-blueviolet?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black?style=for-the-badge)
+![Streamlit](https://img.shields.io/badge/Streamlit-Web%20UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![ReAct](https://img.shields.io/badge/Pattern-ReAct-blueviolet?style=for-the-badge)
+![Reflection](https://img.shields.io/badge/Reflection-Self--Correcting-orange?style=for-the-badge)
+![Max Steps](https://img.shields.io/badge/Max%20Steps-5-red?style=for-the-badge)
+![Weather](https://img.shields.io/badge/Weather-Pakistan%20Only-2ea44f?style=for-the-badge)
+![Tools](https://img.shields.io/badge/Tools-Calculator%20%2B%20Weather-blue?style=for-the-badge)
 
 ## 📌 Overview
 
