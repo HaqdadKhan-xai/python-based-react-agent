@@ -32,4 +32,4 @@ def safe_calculate(expr):
                 "message": "Division by zero is undefined"}
     except Exception:
         return {"status": "error", "error_type": "syntax",
-                "message": f"Expression '{expr}' samajh nahi ayi"}
+                "message": f"Expression '{expr}' don't understand"}
