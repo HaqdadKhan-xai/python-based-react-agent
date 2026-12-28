@@ -29,7 +29,7 @@ The loop always stops at a maximum of **5 steps**, so the agent can never run fo
 
 ## 🔄 Workflow
 
-
+![ReAct Workflow](workflow.png)
 The user sends a query. The LLM thinks and selects a tool, the tool performs an action in the environment, and the observation comes back. If the observation is an error, **Reflection** fixes the input and the loop repeats, up to a maximum of 5 steps. When the tool succeeds, the final answer is returned to the user.
 
 ---
