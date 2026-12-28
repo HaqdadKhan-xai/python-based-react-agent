@@ -4,9 +4,14 @@
 [Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black?style=for-the-badge)
 [Streamlit](https://img.shields.io/badge/Streamlit-Web%20UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 [ReAct](https://img.shields.io/badge/Pattern-ReAct-blueviolet?style=for-the-badge)
-[No Framework](https://img.shields.io/badge/Agent%20Framework-None-success?style=for-the-badge)
 
-> A pure Python ReAct agent built without any agent framework, using a **Thought → Action → Observation → Reflection** loop with calculator and Pakistan weather tools, powered by a local Ollama LLM.
+## 📌 Overview
+
+This project is a **custom ReAct (Reasoning + Acting) agent** written in pure Python. No LangChain or any other agent framework is used. The complete loop is hand-built:
+
+**Thought** (the LLM decides which tool to use) → **Action** (the tool is called) → **Observation** (the tool result or error is received) → **Reflection** (if there is an error, the input is corrected and the tool is tried again).
+
+The loop always stops at a maximum of **5 steps**, so the agent can never run forever.
 
 ---
 
@@ -20,51 +25,11 @@
 
 ---
 
-## 📌 Overview
-
-This project is a **custom ReAct (Reasoning + Acting) agent** written in pure Python. No LangChain or any other agent framework is used. The complete loop is hand-built:
-
-**Thought** (the LLM decides which tool to use) → **Action** (the tool is called) → **Observation** (the tool result or error is received) → **Reflection** (if there is an error, the input is corrected and the tool is tried again).
-
-The loop always stops at a maximum of **5 steps**, so the agent can never run forever.
-
-<details>
-<summary>🤔 Why no framework?</summary>
-
-Building the loop by hand shows how an agent actually works from the inside: how the model output is parsed, how a tool is selected, how errors are handled, and how the agent recovers instead of crashing. A framework would hide all of this behind ready-made classes.
-
-</details>
-
----
-
 ## 🔄 Workflow
 
 [ReAct Workflow](workflow.png)
 
 The user sends a query. The LLM thinks and selects a tool, the tool performs an action in the environment, and the observation comes back. If the observation is an error, **Reflection** fixes the input and the loop repeats, up to a maximum of 5 steps. When the tool succeeds, the final answer is returned to the user.
-
-<details>
-<summary>👀 See an example trace (click to expand)</summary>
-
-```text
-USER INPUT: fort monrou
-
-[Step 1/5]
-Thought: It is a weather question, so the weather tool should be used.
-Action: weather("Fort Monrou")
-Observation: Error - City 'Fort Monrou' was not found
-Reflection: 'Fort Monrou' was not found, the closest name is 'Fort Munro'. Retrying with it.
-
-[Step 2/5]
-Thought: The input was corrected through reflection, so it should be tried again.
-Action: weather("Fort Munro")
-Observation: The current temperature in Fort Munro is 9.7°C
-Final Answer: The current temperature in Fort Munro is 9.7°C
-```
-
-Notice that the spelling was **not** fixed before the tool call. The tool returned an error first, and Reflection corrected the input after seeing that error. That is the self-correction behaviour of this agent.
-
-</details>
 
 ---
 
@@ -83,29 +48,10 @@ Notice that the spelling was **not** fixed before the tool call. The tool return
 - 🔁 **Reflection-based self-correction**: a wrong city spelling or a broken expression is fixed after the error, then retried
 - 🛑 **Maximum 5 steps**: the loop always terminates, even if the tool keeps failing
 - 🇵🇰 **Pakistan-only weather**: results are filtered so only Pakistani cities are returned
-- 🗣️ **English and Roman Urdu queries**: for example `Lahore ka weather` and `25% of 800` both work
 - 🛡️ **Safe calculator**: expressions are parsed and evaluated without using `eval()`
 - 🧩 **Fallback parser**: if the model output cannot be trusted, a simple rule decides the tool, digits go to the calculator and text goes to weather
 - 💻 **Two interfaces**: a command-line version and a Streamlit web version
 - 🔒 **Local LLM**: the model runs through Ollama, so no API key is needed
-
----
-
-## 📁 Project Structure
-
-```text
-pure-python-react-agent/
-├── main.py         # Command-line entry point
-├── app.py          # Streamlit web interface
-├── agent.py        # The ReAct loop: Thought, Action, Observation, Reflection
-├── parser.py       # Parses the LLM reply and cleans math expressions
-├── reflection.py   # Decides how to fix a failed tool input
-├── calculator.py   # Calculator tool (safe evaluation)
-├── weather.py      # Weather tool (Open-Meteo API, Pakistan only)
-├── llm.py          # Talks to the local Ollama model
-├── workflow.png    # Workflow chart shown above
-└── README.md
-```
 
 ---
 
@@ -141,19 +87,6 @@ Then open `http://localhost:8501` in the browser.
 
 ---
 
-## 💬 Sample Queries
-
-| Query | Tool | Expected behaviour |
-| --- | --- | --- |
-| `Lahore ka weather` | 🌤️ Weather | Returns the current temperature of Lahore |
-| `fort monrou` | 🌤️ Weather | Error first, then Reflection corrects it to Fort Munro |
-| `dg khan` | 🌤️ Weather | Understood as Dera Ghazi Khan |
-| `25% of 800` | 🧮 Calculator | Converted to `25/100*800` and solved |
-| `((9876)^2-(9874)^2)/4` | 🧮 Calculator | Powers and brackets are handled |
-| `10/0` | 🧮 Calculator | Division-by-zero error is reported instead of crashing |
-
----
-
 ## 🧠 How Reflection Fixes Errors
 
 | Error | Reflection action |
@@ -174,9 +107,7 @@ This project shows that a working agent does not need a heavy framework. A clear
 ## ⚠️ Limitations
 
 - 🌤️ **Weather is limited to Pakistan** and returns only the current temperature, with no forecast, humidity or rain information.
-- 🔤 **Name matching is by similarity**, so a foreign city name that sounds like a Pakistani place may match that place instead of returning an error.
 - 🤖 **The local model is small**, so it can occasionally select the wrong tool or invent an input. The fallback parser reduces this, but does not remove it completely.
-- ✍️ **Spelling correction depends on the API suggestion and the model guess**, so a very badly misspelled city name may still not be recovered.
 - 🧮 **The calculator handles arithmetic, percentages and powers only.** It cannot solve algebra or symbolic mathematics.
 - 🎯 **One tool per query** is handled reliably. Long multi-part questions that need several tools in sequence are not fully supported.
 - 🧵 **There is no conversation memory.** Every query is treated independently, so follow-up questions cannot refer to previous answers.
