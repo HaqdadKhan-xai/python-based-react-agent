@@ -39,7 +39,7 @@ The user sends a query. The LLM thinks and selects a tool, the tool performs an 
 | Tool | Input | What it does | Source |
 | --- | --- | --- | --- |
 | 🧮 **Calculator** | Math expression | Percentages, powers and basic arithmetic, evaluated safely without `eval()` | Pure Python |
-| 🌤️ **Weather** | City name | Current temperature of a city in Pakistan | Open-Meteo API |
+| 🌤️ **Weather**    | City name       | Current temperature of a city in Pakistan                                   | Open-Meteo API |
 
 ---
 
